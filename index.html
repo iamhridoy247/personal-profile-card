@@ -204,6 +204,7 @@
       background: var(--surface);
       font-weight: 650;
       font-size: .9rem;
+      text-decoration: none;
       transition: transform .2s, background .2s, border-color .2s;
     }
     .primary { color: #172337; background: var(--accent); border-color: #a6d653; }
@@ -283,10 +284,10 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
               Copy Email
             </button>
-            <button class="action" id="save-contact" type="button">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
-              Save Contact
-            </button>
+            <a class="action" href="mailto:hello@aliimamhridoy.online">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Send Email
+            </a>
           </div>
         </section>
       </div>
@@ -297,10 +298,7 @@
     (() => {
       'use strict';
       const profile = {
-        name: 'Ali Imam Hridoy',
-        role: 'Full-Stack Software Engineer',
-        email: 'hello@aliimamhridoy.online',
-        skills: ['TypeScript', 'Next.js', 'NestJS']
+        email: 'hello@aliimamhridoy.online'
       };
       const root = document.documentElement;
       const toggle = document.getElementById('theme-toggle');
@@ -363,33 +361,6 @@
           try { copied = fallbackCopy(profile.email); } catch {}
         }
         notify(copied ? 'Email copied!' : 'Could not copy. Select the email address to copy it.');
-      });
-
-      function escapeVCard(value) {
-        return value.replace(/\\/g, '\\\\').replace(/\r\n|\r|\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
-      }
-      document.getElementById('save-contact').addEventListener('click', () => {
-        const lines = [
-          'BEGIN:VCARD',
-          'VERSION:3.0',
-          'N:Hridoy;Ali Imam;;;',
-          'FN:' + escapeVCard(profile.name),
-          'TITLE:' + escapeVCard(profile.role),
-          'EMAIL;TYPE=INTERNET:' + escapeVCard(profile.email),
-          'CATEGORIES:' + profile.skills.map(escapeVCard).join(','),
-          'NOTE:' + escapeVCard('Technical skills: ' + profile.skills.join(', ')),
-          'END:VCARD',
-          ''
-        ];
-        const blob = new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'ali-imam-hridoy.vcf';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
 
       const summaries = {
