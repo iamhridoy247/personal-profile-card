@@ -124,6 +124,16 @@
       background: linear-gradient(120deg, #172337 0%, #202f46 70%, #26394c 100%);
     }
     .hero-copy { position: relative; z-index: 1; max-width: 66%; }
+    .profile-photo {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      right: 36px;
+      width: 220px;
+      height: 220px;
+      transform: translateY(-50%);
+      object-fit: contain;
+    }
     .eyebrow {
       display: flex;
       align-items: center;
@@ -138,16 +148,6 @@
     .eyebrow::before { content: ""; width: 20px; height: 2px; background: currentColor; }
     h1 { margin: 0; font-size: clamp(2rem, 5.5vw, 3.3rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 730; }
     .role { margin: 12px 0 0; color: #c4d0e2; font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.5; }
-    .art {
-      position: absolute;
-      z-index: 0;
-      right: -8px;
-      top: 50%;
-      width: 36%;
-      max-width: 260px;
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
     .content { padding: 30px 36px 34px; }
     h2 { margin: 0; font-size: 1.15rem; letter-spacing: -.025em; }
     .hint { margin: 6px 0 18px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
@@ -234,9 +234,9 @@
       body { padding: 22px 14px; }
       .card { border-radius: 20px; }
       .hero { min-height: 210px; padding: 26px 22px; }
-      .hero-copy { max-width: 100%; }
-      .art { width: 48%; right: -42px; top: 28%; opacity: .23; }
-      .content { padding: 24px 22px; }
+      .hero-copy { max-width: calc(100% - 92px); }
+      .profile-photo { right: 20px; width: 82px; height: 82px; }
+        .content { padding: 24px 22px; }
       .actions .action { flex: 1 1 130px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -260,22 +260,7 @@
           <h1 id="profile-name">Ali Imam Hridoy</h1>
           <p class="role">Full-Stack Software Engineer</p>
         </div>
-        <svg class="art" viewBox="0 0 260 230" aria-hidden="true">
-          <defs>
-            <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#92b2cb" opacity=".35"/></pattern>
-          </defs>
-          <rect width="260" height="230" fill="url(#dots)"/>
-          <g fill="none" stroke="#a8d97c" stroke-width="1.2" opacity=".8" transform="translate(132 115) rotate(-28)">
-            <ellipse rx="96" ry="48"/>
-            <ellipse rx="96" ry="48" transform="rotate(30)"/>
-            <ellipse rx="96" ry="48" transform="rotate(60)"/>
-            <ellipse rx="96" ry="48" transform="rotate(90)"/>
-            <ellipse rx="96" ry="48" transform="rotate(120)"/>
-            <ellipse rx="96" ry="48" transform="rotate(150)"/>
-          </g>
-          <circle cx="132" cy="115" r="5" fill="#c3f36b"/>
-          <circle cx="205" cy="67" r="4" fill="#c3f36b"/>
-        </svg>
+        <img class="profile-photo" src="https://aliimamhridoy.online/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fme-portrait.1020_096vyxe0.png&amp;w=640&amp;q=75" alt="Portrait of Ali Imam Hridoy">
       </header>
       <div class="content">
         <section aria-labelledby="skills-heading">
